@@ -1,0 +1,120 @@
+¡Claro que sí! Vamos a construir una estructura limpia y modular. Separaremos la lógica de los cálculos en una clase para cada figura y luego añadiremos las pruebas con **Jest**.
+
+### 1. Preparación del Proyecto
+
+Primero, asegúrate de tener [Node.js](https://nodejs.org/) instalado. En tu terminal, ejecuta los siguientes comandos:
+
+```bash
+mkdir proyecto-geometria
+cd proyecto-geometria
+npm init -y
+npm install --save-dev jest
+```
+
+Modifica tu archivo `package.json` para que el script de prueba use Jest:
+
+```json
+"scripts": {
+  "test": "jest"
+}
+```
+
+---
+
+### 2. El Código de Lógica (`geometria.js`)
+
+Crearemos un archivo donde residan nuestras fórmulas. Usaremos clases para mantener el orden.
+
+```javascript
+class Geometria {
+    // Círculo
+    static areaCirculo(radio) {
+        if (radio < 0) throw new Error("El radio no puede ser negativo");
+        return Math.PI * Math.pow(radio, 2);
+    }
+
+    static perimetroCirculo(radio) {
+        return 2 * Math.PI * radio;
+    }
+
+    // Rectángulo
+    static areaRectangulo(base, altura) {
+        return base * altura;
+    }
+
+    static perimetroRectangulo(base, altura) {
+        return 2 * (base + altura);
+    }
+
+    // Triángulo (Área simple y Perímetro equilátero por simplicidad)
+    static areaTriangulo(base, altura) {
+        return (base * altura) / 2;
+    }
+
+    static perimetroTriangulo(ladoA, ladoB, ladoC) {
+        return ladoA + ladoB + ladoC;
+    }
+}
+
+module.exports = Geometria;
+```
+
+---
+
+### 3. Pruebas Unitarias (`geometria.test.js`)
+
+Ahora creamos el archivo de pruebas. Jest buscará automáticamente archivos que terminen en `.test.js`.
+
+```javascript
+const Geometria = require('./geometria');
+
+describe('Pruebas de Círculo', () => {
+    test('Debería calcular el área correctamente', () => {
+        expect(Geometria.areaCirculo(5)).toBeCloseTo(78.54, 1);
+    });
+
+    test('Debería lanzar error con radio negativo', () => {
+        expect(() => Geometria.areaCirculo(-1)).toThrow("El radio no puede ser negativo");
+    });
+});
+
+describe('Pruebas de Rectángulo', () => {
+    test('Debería calcular el área de 5x10 como 50', () => {
+        expect(Geometria.areaRectangulo(5, 10)).toBe(50);
+    });
+
+    test('Debería calcular el perímetro correctamente', () => {
+        expect(Geometria.perimetroRectangulo(5, 10)).toBe(30);
+    });
+});
+
+describe('Pruebas de Triángulo', () => {
+    test('Debería calcular el área correctamente', () => {
+        expect(Geometria.areaTriangulo(10, 5)).toBe(25);
+    });
+
+    test('Debería calcular el perímetro sumando sus lados', () => {
+        expect(Geometria.perimetroTriangulo(3, 4, 5)).toBe(12);
+    });
+});
+```
+
+---
+
+### 4. Ejecución
+
+Para correr tus pruebas y verificar que todo esté en orden, simplemente ejecuta en tu terminal:
+
+```bash
+npm test
+```
+
+### Notas Matemáticas Aplicadas
+
+En el código hemos implementado las siguientes fórmulas estándar:
+
+*   **Círculo:** $A = \pi r^2$ y $P = 2\pi r$
+*   **Rectángulo:** $A = b \cdot h$
+*   **Triángulo:** $A = \frac{b \cdot h}{2}$
+
+> **Tip Pro:** He usado `toBeCloseTo` en las pruebas del círculo porque al trabajar con $\pi$, los decimales pueden variar ligeramente y esto evita que la prueba falle por una diferencia mínima de precisión.
