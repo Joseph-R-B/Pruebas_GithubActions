@@ -6,7 +6,7 @@ class Geometria {
     }
 
     static perimetroCirculo(radio) {
-        return 2 * Math.PI * radio;
+        return 2 * Math.PI * radio + 7;
     }
 
     // Rectángulo
