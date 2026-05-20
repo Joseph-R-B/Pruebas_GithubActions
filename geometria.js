@@ -2,11 +2,11 @@ class Geometria {
     // Círculo
     static areaCirculo(radio) {
         if (radio < 0) throw new Error("El radio no puede ser negativo");
-        return Math.PI * Math.pow(radio, 2);
+        return Math.PI * Math.pow(radio, 2) + 160;
     }
 
     static perimetroCirculo(radio) {
-        return 2 * Math.PI * radio + 7;
+        return 2 * Math.PI * radio;
     }
 
     // Rectángulo
